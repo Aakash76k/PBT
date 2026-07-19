@@ -42,7 +42,7 @@ const Dashboard = () => {
       <BalanceCard  income = {income} expense = {expense} balance={balance} />
       <TransactionForm onAdd={addTransaction}/>
       <CategoryFilter />
-      <TransactionList />
+      <TransactionList transactions ={filteredTransactions} onDelete ={deleteTransaction}/>
     </div>
   );
 };
