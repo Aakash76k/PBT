@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import Transactionlist from "./TransactionList";
+import Catagory from "./CategoryFilter";
 
 const TransactionForm = ({ onAdd }) => {
   const [text, setText] = useState("");
@@ -16,7 +18,7 @@ const TransactionForm = ({ onAdd }) => {
       amount: Math.abs(Number(amount)),
       type,
       category,
-      date: new Date().toLocaleDateString,
+      date: new Date().toLocaleDateString(),
     };
     onAdd(newTransaction);
     setText("");
@@ -27,8 +29,8 @@ const TransactionForm = ({ onAdd }) => {
   
 
   return (
-    <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 shadow-sm mr-260 h-120 ">
-      <h3 className="text-lg font-bold text-gray-800 mb-4 border-b pb-2 text-centerx ">
+    <div className="bg-gray-50 border border-gray-200 rounded-xl p-5 shadow-sm  ">
+      <h3 className="text-lg font-bold text-gray-800 mb-4 border-b pb-2 text-center ">
         Add New Transaction
       </h3>
       <form onSubmit={handleSubmit} action="" className="space-y-4 mr-10">

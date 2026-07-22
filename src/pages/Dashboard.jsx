@@ -39,7 +39,7 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="">
+    <div className="bg-indigo-100 border-grey-100">
       {/* header */}
       <div className="w-full h-30 bg-indigo-600 ">
         <div>
@@ -58,20 +58,32 @@ const Dashboard = () => {
 
       <button
         onClick={clearAllData}
-        className="bg-emerald-500 text-white border-emerald-500 shadow-sm "
+        className="bg-emerald-500 text-white border-emerald-500 shadow-sm ml-348 "
       >
         Clear All Records
       </button>
-      <BalanceCard income={income} expense={expense} balance={balance} />
-      <TransactionForm onAdd={addTransaction} />
-      <CategoryFilter
-        filterCategory={filterCategory}
-        setFilterCategory={setFilterCategory}
-      />
-      <TransactionList
-        transactions={filteredTransactions}
-        onDelete={deleteTransaction}
-      />
+      <BalanceCard  income={income} expense={expense} balance={balance} />
+      <div className="flex gap-6 px-6 mt-6 items-start">
+        <div className="w-1/3">
+          <TransactionForm onAdd={addTransaction} />
+        </div>
+        <div className="w-2/3">
+          <CategoryFilter
+            filterCategory={filterCategory}
+            setFilterCategory={setFilterCategory}
+          />
+          <TransactionList
+            transactions={filteredTransactions}
+            onDelete={deleteTransaction}
+          />
+        </div>
+
+      </div>
+      <footer>
+        <div className="h-10 mt-10 border-grey-200">
+          <h4 className="text-center font-bold">Aakash-copywrite@2026</h4>
+        </div>
+      </footer>
     </div>
   );
 };
